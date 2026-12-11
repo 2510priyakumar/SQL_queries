@@ -15,3 +15,105 @@ INSERT INTO Students VALUES
 (3, 'Ravi', 21, 'IT', 88);
 
 SELECT * FROM Students;
+
+
+SQL SELECT and WHERE Queries
+
+1. Display all student records
+SELECT * FROM Students;
+
+2. Display only student names
+SELECT student_name FROM Students;
+
+3. Find students whose age is 21
+SELECT * FROM Students
+WHERE age = 21;
+
+4. Find students whose marks are greater than 85
+SELECT * FROM Students
+WHERE mark > 85;
+
+5. Find students from CSE department
+SELECT * FROM Students
+WHERE department = 'CSE';
+
+6. Find students whose marks are less than or equal to 85
+SELECT * FROM Students
+WHERE mark <= 85;
+
+7. Find students whose age is not 21
+SELECT * FROM Students
+WHERE age <> 21;
+
+8. Display students with marks between 85 and 90
+SELECT * FROM Students
+WHERE mark BETWEEN 85 AND 90;
+
+9. Display students from CSE or IT
+SELECT * FROM Students
+WHERE department IN ('CSE', 'IT');
+
+10. Find students whose names start with P
+SELECT * FROM Students
+WHERE student_name LIKE 'P%';
+
+11. Display students in descending order of marks
+SELECT * FROM Students
+ORDER BY mark DESC;
+
+12. Display the top two students based on marks
+SELECT * FROM Students
+ORDER BY mark DESC
+LIMIT 2;
+
+
+SQL Aggregate Functions
+
+1. Count total number of students
+SELECT COUNT(*) AS total_students
+FROM Students;
+
+2. Calculate total marks
+SELECT SUM(mark) AS total_marks
+FROM Students;
+
+3. Calculate average marks
+SELECT AVG(mark) AS average_marks
+FROM Students;
+
+4. Find the highest mark
+SELECT MAX(mark) AS highest_mark
+FROM Students;
+
+5. Find the lowest mark
+SELECT MIN(mark) AS lowest_mark
+FROM Students;
+
+6. Count students in each department
+SELECT department, COUNT(*) AS total_students
+FROM Students
+GROUP BY department;
+
+7. Calculate average marks in each department
+SELECT department, AVG(mark) AS average_marks
+FROM Students
+GROUP BY department;
+
+8. Find departments with more than one student
+SELECT department, COUNT(*) AS total_students
+FROM Students
+GROUP BY department
+HAVING COUNT(*) > 1;
+
+9. Calculate total marks department-wise
+SELECT department, SUM(mark) AS total_marks
+FROM Students
+GROUP BY department;
+
+10. Display departments in descending order
+based on average marks
+SELECT department, AVG(mark) AS average_marks
+FROM Students
+GROUP BY department
+ORDER BY average_marks DESC;
+
