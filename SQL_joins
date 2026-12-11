@@ -1,0 +1,69 @@
+
+-- SQL JOINS
+
+
+CREATE TABLE Departments (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(30)
+);
+
+Insert department records
+INSERT INTO Departments VALUES
+(101, 'CSE'),
+(102, 'ECE'),
+(103, 'IT'),
+(104, 'MECH');
+
+Create Employee table
+CREATE TABLE Employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    salary INT,
+    dept_id INT
+);
+
+Insert employee records
+INSERT INTO Employees VALUES
+(1, 'Priya', 30000, 101),
+(2, 'Anu', 35000, 102),
+(3, 'Ravi', 40000, 103),
+(4, 'Kumar', 28000, 101),
+(5, 'Divya', 45000, NULL);
+
+1. INNER JOIN
+SELECT Employees.emp_name, Departments.dept_name
+FROM Employees
+INNER JOIN Departments
+ON Employees.dept_id = Departments.dept_id;
+
+2. LEFT JOIN
+SELECT Employees.emp_name, Departments.dept_name
+FROM Employees
+LEFT JOIN Departments
+ON Employees.dept_id = Departments.dept_id;
+
+3. RIGHT JOIN
+SELECT Employees.emp_name, Departments.dept_name
+FROM Employees
+RIGHT JOIN Departments
+ON Employees.dept_id = Departments.dept_id;
+
+4. FULL OUTER JOIN
+//Supported in PostgreSQL and SQL Server
+SELECT Employees.emp_name, Departments.dept_name
+FROM Employees
+FULL OUTER JOIN Departments
+ON Employees.dept_id = Departments.dept_id;
+
+5. CROSS JOIN
+SELECT Employees.emp_name, Departments.dept_name
+FROM Employees
+CROSS JOIN Departments;
+
+6. SELF JOIN
+SELECT A.emp_name AS employee1,
+       B.emp_name AS employee2
+FROM Employees A
+JOIN Employees B
+ON A.dept_id = B.dept_id
+WHERE A.emp_id < B.emp_id;
