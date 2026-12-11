@@ -1,0 +1,72 @@
+
+-- SQL SUBQUERIES
+
+1. Find students who scored above average marks
+SELECT *
+FROM Students
+WHERE mark > (
+    SELECT AVG(mark)
+    FROM Students
+);
+
+2. Find the student with the highest mark
+SELECT *
+FROM Students
+WHERE mark = (
+    SELECT MAX(mark)
+    FROM Students
+);
+
+3. Find students who belong to the CSE department
+SELECT *
+FROM Students
+WHERE department IN (
+    SELECT dept_name
+    FROM Departments
+);
+
+4. Find students who scored more than Priya
+SELECT *
+FROM Students
+WHERE mark > (
+    SELECT mark
+    FROM Students
+    WHERE student_name = 'Priya'
+);
+
+5. Find the second-highest mark
+SELECT MAX(mark) AS second_highest_mark
+FROM Students
+WHERE mark < (
+    SELECT MAX(mark)
+    FROM Students
+);
+
+6. Find students whose marks are equal
+//to the highest mark in their department
+SELECT S.*
+FROM Students S
+WHERE S.mark = (
+    SELECT MAX(S2.mark)
+    FROM Students S2
+    WHERE S2.department = S.department
+);
+
+7. Find departments having at least one student
+SELECT *
+FROM Departments D
+WHERE EXISTS (
+    SELECT 1
+    FROM Students S
+    WHERE S.department = D.dept_name
+);
+
+8. Find students whose marks are greater
+//than every student's mark in ECE
+SELECT *
+FROM Students
+WHERE mark > ALL (
+    SELECT mark
+    FROM Students
+    WHERE department = 'ECE'
+);
